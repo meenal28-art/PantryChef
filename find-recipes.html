@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find Recipes | PantryChef</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf2;
+    color: #26352a;
+}
+
+.navbar {
+    padding: 20px 7%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #245c3c;
+}
+
+.logo span {
+    color: #e88b38;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #245c3c;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    color: #245c3c;
+}
+
+.heading p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.ingredient-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.ingredient-box h2 {
+    margin-bottom: 20px;
+    color: #245c3c;
+}
+
+.ingredients {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.ingredients label {
+    background: #f3f5e9;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ingredients label:hover {
+    background: #e4eddb;
+}
+
+.ingredients input {
+    margin-right: 8px;
+    accent-color: #245c3c;
+}
+
+button {
+    border: none;
+    background: #245c3c;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e88b38;
+}
+
+#results {
+    margin-top: 40px;
+}
+
+.recipe {
+    background: white;
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.recipe h3 {
+    color: #245c3c;
+}
+
+.recipe p {
+    margin-top: 8px;
+    color: #666;
+}
+
+.match {
+    color: #26834c;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.bar {
+    background: #e5e5e5;
+    height: 9px;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    background: #269653;
+    height: 9px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #245c3c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media(max-width: 650px) {
+    .ingredients {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🥗 Pantry<span>Chef</span></div>
+    <a href="index.html">← Home</a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Find Your Perfect Recipe 🍳</h1>
+        <p>Select the ingredients available in your kitchen.</p>
+    </div>
+
+    <div class="ingredient-box">
+
+    <h2>🥕 Choose Your Ingredients</h2>
+    <p>Select everything you have in your kitchen.</p>
+
+    <h3>🥦 Vegetables</h3>
+    <div class="ingredients">
+        <label><input type="checkbox" value="Carrot"> Carrot</label>
+        <label><input type="checkbox" value="Potato"> Potato</label>
+        <label><input type="checkbox" value="Tomato"> Tomato</label>
+        <label><input type="checkbox" value="Onion"> Onion</label>
+        <label><input type="checkbox" value="Cabbage"> Cabbage</label>
+        <label><input type="checkbox" value="Cauliflower"> Cauliflower</label>
+        <label><input type="checkbox" value="Spinach"> Spinach</label>
+        <label><input type="checkbox" value="Beans"> Beans</label>
+        <label><input type="checkbox" value="Capsicum"> Capsicum</label>
+        <label><input type="checkbox" value="Brinjal"> Brinjal</label>
+        <label><input type="checkbox" value="Cucumber"> Cucumber</label>
+        <label><input type="checkbox" value="Green Peas"> Green Peas</label>
+        <label><input type="checkbox" value="Broccoli"> Broccoli</label>
+        <label><input type="checkbox" value="Mushroom"> Mushroom</label>
+        <label><input type="checkbox" value="Pumpkin"> Pumpkin</label>
+    </div>
+
+    <h3>🍎 Fruits</h3>
+    <div class="ingredients">
+        <label><input type="checkbox" value="Apple"> Apple</label>
+        <label><input type="checkbox" value="Banana"> Banana</label>
+        <label><input type="checkbox" value="Mango"> Mango</label>
+        <label><input type="checkbox" value="Orange"> Orange</label>
+        <label><input type="checkbox" value="Grapes"> Grapes</label>
+        <label><input type="checkbox" value="Papaya"> Papaya</label>
+        <label><input type="checkbox" value="Pineapple"> Pineapple</label>
+        <label><input type="checkbox" value="Watermelon"> Watermelon</label>
+    </div>
+
+    <h3>🥛 Dairy Products</h3>
+    <div class="ingredients">
+        <label><input type="checkbox" value="Milk"> Milk</label>
+        <label><input type="checkbox" value="Cheese"> Cheese</label>
+        <label><input type="checkbox" value="Butter"> Butter</label>
+        <label><input type="checkbox" value="Paneer"> Paneer</label>
+        <label><input type="checkbox" value="Curd"> Curd</label>
+        <label><input type="checkbox" value="Cream"> Cream</label>
+    </div>
+
+    <h3>🍚 Grains & Bakery</h3>
+    <div class="ingredients">
+        <label><input type="checkbox" value="Rice"> Rice</label>
+        <label><input type="checkbox" value="Wheat"> Wheat</label>
+        <label><input type="checkbox" value="Oats"> Oats</label>
+        <label><input type="checkbox" value="Pasta"> Pasta</label>
+        <label><input type="checkbox" value="Bread"> Bread</label>
+        <label><input type="checkbox" value="Noodles"> Noodles</label>
+    </div>
+
+    <h3>🌶️ Spices & Others</h3>
+    <div class="ingredients">
+        <label><input type="checkbox" value="Egg"> Egg</label>
+        <label><input type="checkbox" value="Garlic"> Garlic</label>
+        <label><input type="checkbox" value="Ginger"> Ginger</label>
+        <label><input type="checkbox" value="Green Chili"> Green Chili</label>
+        <label><input type="checkbox" value="Coriander"> Coriander</label>
+        <label><input type="checkbox" value="Salt"> Salt</label>
+        <label><input type="checkbox" value="Pepper"> Pepper</label>
+        <label><input type="checkbox" value="Oil"> Oil</label>
+    </div>
+
+    <h3>➕ Add Your Own Ingredient</h3>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="customIngredient"
+        placeholder="Enter ingredient name"
+        style="padding:13px; flex:1; min-width:150px;
+        border:1px solid #ddd; border-radius:10px;">
+
+        <button onclick="addIngredient()" style="margin-top:0;">
+            Add +
+        </button>
+    </div>
+
+    <div class="ingredients" id="customList"></div>
+
+    <button onclick="findRecipes()">Find Recipes →</button>
+
+</div>
+    </div>
+
+    <div id="results"></div>
+
+</div>
+
+<footer>
+    🥗 PantryChef | Cook Smart, Waste Less!
+</footer>
+
+<script src="recipes.js"></script>
+
+<script>
+function findRecipes() {
+
+    const selected = Array.from(
+        document.querySelectorAll('.ingredients input:checked')
+    ).map(item => item.value.toLowerCase());
+
+    const results = document.getElementById("results");
+
+    if (selected.length === 0) {
+        results.innerHTML = "<h3>Please select at least one ingredient!</h3>";
+        return;
+    }
+
+    const matches = recipes.map(recipe => {
+
+        const recipeIngredients = recipe.ingredients.map(item =>
+            (typeof item === "string" ? item : item.name).toLowerCase()
+        );
+
+        const count = recipeIngredients.filter(item =>
+            selected.includes(item)
+        ).length;
+
+        const percentage = Math.round(
+            (count / recipeIngredients.length) * 100
+        );
+
+        return { ...recipe, percentage, count };
+
+    })
+    .filter(recipe => recipe.count > 0)
+    .sort((a, b) => b.percentage - a.percentage);
+
+    if (matches.length === 0) {
+        results.innerHTML = "<h3>No matching recipes found.</h3>";
+        return;
+    }
+
+    let output = "<h2>🍽️ Matching Recipes</h2>";
+
+    matches.forEach(recipe => {
+
+        const ingredients = recipe.ingredients.map(item =>
+            typeof item === "string" ? item : item.name
+        );
+
+        output += `
+            <div class="recipe">
+
+                <img class="recipe-image"
+                     src="${recipe.image || ''}"
+                     alt="${recipe.name}"
+                     onerror="this.style.display='none'">
+
+                <h3>${recipe.name}</h3>
+
+                <p>⏱ Cooking Time: ${recipe.time || "Not available"} minutes</p>
+
+                <p>Ingredients: ${ingredients.join(", ")}</p>
+
+                <div class="match">
+                    ${recipe.percentage}% Match
+                </div>
+
+                <div class="bar">
+                    <div class="progress"
+                         style="width:${recipe.percentage}%">
+                    </div>
+                </div>
+
+                <h4>Cooking Instructions</h4>
+                <ol>
+                    ${(recipe.instructions || []).map(step =>
+                        `<li>${step}</li>`
+                    ).join("")}
+                </ol>
+
+            </div>
+        `;
+
+    });
+
+    results.innerHTML = output;
+}
+
+function addIngredient() {
+
+    const input = document.getElementById("customIngredient");
+    const ingredientName = input.value.trim();
+
+    if (ingredientName === "") {
+        alert("Please enter an ingredient!");
+        return;
+    }
+
+    const allIngredients = document.querySelectorAll(".ingredients input");
+
+    for (let item of allIngredients) {
+        if (item.value.toLowerCase() === ingredientName.toLowerCase()) {
+            alert("This ingredient already exists!");
+            return;
+        }
+    }
+
+    const newItem = document.createElement("label");
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.value = ingredientName;
+    checkbox.checked = true;
+
+    newItem.appendChild(checkbox);
+    newItem.appendChild(document.createTextNode(" " + ingredientName));
+
+    document.getElementById("customList").appendChild(newItem);
+
+    input.value = "";
+}
+</script>
+
+
+</body>
+</html>

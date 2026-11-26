@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe Details | PantryChef</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf0;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #315c42;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        #recipeImage {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #315c42;
+            margin-top: 25px;
+        }
+
+        button {
+            background: #315c42;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .info {
+            background: #f1f6ee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        #message {
+            color: #b33;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>PantryChef</h1>
+    <p>Your Recipe Details</p>
+</header>
+
+<div class="container">
+
+    <p id="message"></p>
+
+    <h1 id="recipeName">Loading Recipe...</h1>
+
+    <img id="recipeImage" src="" alt="Recipe Image">
+
+    <div class="info">
+        <p><b>Category:</b> <span id="category"></span></p>
+        <p><b>Cooking Time:</b> <span id="time"></span></p>
+    </div>
+
+    <h2>Servings</h2>
+
+    <button onclick="changeServing(-1)">-</button>
+    <span id="servingCount">2</span>
+    <button onclick="changeServing(1)">+</button>
+
+    <h2>Ingredients</h2>
+    <ul id="ingredientList"></ul>
+
+    <h2>Preparation Instructions</h2>
+    <ol id="instructionList"></ol>
+
+    <h2>Cooking Tips</h2>
+    <p id="tips"></p>
+
+    <button onclick="history.back()">Go Back</button>
+
+</div>
+
+<script src="recipes.js"></script>
+
+<script>
+let currentRecipe = null;
+let serving = 2;
+
+function loadRecipe() {
+
+    const recipeId = localStorage.getItem("selectedRecipeId");
+
+    if (typeof recipes === "undefined") {
+        document.getElementById("message").textContent =
+            "Recipe database not found. Check recipes.js.";
+        return;
+    }
+
+    currentRecipe = recipes.find(
+        recipe => String(recipe.id) === String(recipeId)
+    );
+
+    if (!currentRecipe) {
+        document.getElementById("message").textContent =
+            "Recipe not found. Please select a recipe again.";
+        return;
+    }
+
+    serving = currentRecipe.servings || 2;
+
+    document.getElementById("recipeName").textContent =
+        currentRecipe.name;
+
+    document.getElementById("recipeImage").src =
+        currentRecipe.image;
+
+    document.getElementById("category").textContent =
+        currentRecipe.category;
+
+    document.getElementById("time").textContent =
+        currentRecipe.time + " minutes";
+
+    document.getElementById("tips").textContent =
+        currentRecipe.tips || "Enjoy your homemade recipe!";
+
+    document.getElementById("servingCount").textContent =
+        serving;
+
+    showIngredients();
+    showInstructions();
+}
+
+function showIngredients() {
+
+    const list = document.getElementById("ingredientList");
+
+    list.innerHTML = "";
+
+    currentRecipe.ingredients.forEach(item => {
+
+        const li = document.createElement("li");
+
+        li.textContent =
+            item.quantity + " " + item.name;
+
+        list.appendChild(li);
+    });
+}
+
+function showInstructions() {
+
+    const list = document.getElementById("instructionList");
+
+    list.innerHTML = "";
+
+    currentRecipe.instructions.forEach(step => {
+
+        const li = document.createElement("li");
+
+        li.textContent = step;
+
+        list.appendChild(li);
+    });
+}
+
+function changeServing(value) {
+
+    const newServing = serving + value;
+
+    if (newServing < 1 || newServing > 10) {
+        return;
+    }
+
+    serving = newServing;
+
+    document.getElementById("servingCount").textContent =
+        serving;
+
+    showIngredients();
+}
+
+loadRecipe();
+</script>
+
+</body>
+</html>

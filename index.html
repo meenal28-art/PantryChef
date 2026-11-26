@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PantryChef</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf2;
+    color: #26352a;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf2;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #245c3c;
+}
+
+.logo span {
+    color: #e88b38;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #39483d;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e88b38;
+}
+
+.nav-btn {
+    background: #245c3c;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #e88b38;
+    transform: translateY(-3px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 520px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: #f3f5e9;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    color: #245c3c;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #e88b38;
+}
+
+.hero-content p {
+    color: #657267;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #245c3c;
+    color: white;
+    padding: 15px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #e88b38;
+    transform: scale(1.05);
+}
+
+.hero img {
+    width: 43%;
+    max-width: 480px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* SECTION */
+
+.section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #245c3c;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section p {
+    color: #777;
+}
+
+/* RECIPE CARDS */
+
+.recipes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: #245c3c;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 12px;
+    background: #eaf3e9;
+    color: #245c3c;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #245c3c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* MOBILE RESPONSIVE */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: #245c3c;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+@media(max-width: 850px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #fffaf2;
+        flex-direction: column;
+        padding: 25px 7%;
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    .recipes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav class="navbar">
+
+    <div class="logo">🥗 Pantry<span>Chef</span></div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#find">Find Recipes</a></li>
+        <li><a href="#planner">Meal Planner</a></li>
+        <li><a href="#shopping">Shopping List</a></li>
+    </ul>
+
+    <a href="#find" class="nav-btn">Get Started →</a>
+
+</nav>
+
+<!-- WELCOME SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Cook Smart.<br>
+            Eat Fresh.<br>
+            <span>Live Better!</span>
+        </h1>
+
+        <p>
+            Discover delicious recipes using ingredients
+            already available in your kitchen.
+            Plan your meals and make grocery shopping easier
+            with PantryChef.
+        </p>
+
+        <a href="find-recipes.html" class="hero-btn">
+            Explore Recipes →
+        </a>
+
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+    alt="Fresh healthy food">
+
+</section>
+
+<!-- RECIPES SECTION -->
+
+<section class="section" id="recipes">
+
+    <h2>Discover Delicious Recipes</h2>
+
+    <p>Something delicious is waiting for you!</p>
+
+    <div class="recipes">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600">
+            <div class="card-content">
+                <h3>Vegetable Fried Rice</h3>
+                <p>⏱ 20 minutes | Easy</p>
+                <span class="tag">Vegetarian</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600">
+            <div class="card-content">
+                <h3>Delicious Pasta</h3>
+                <p>⏱ 25 minutes | Medium</p>
+                <span class="tag">Vegetarian</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600">
+            <div class="card-content">
+                <h3>Healthy Breakfast</h3>
+                <p>⏱ 15 minutes | Easy</p>
+                <span class="tag">Healthy</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="find">
+    <h2>Find Your Perfect Recipe</h2>
+    <p>Choose your available ingredients and discover what you can cook.</p>
+</section>
+
+<section class="section" id="planner">
+    <h2>Weekly Meal Planner</h2>
+    <p>Organize your breakfast, lunch and dinner for the entire week.</p>
+</section>
+
+<section class="section" id="shopping">
+    <h2>Shopping List</h2>
+    <p>Keep your grocery ingredients organized in one place.</p>
+</section>
+
+<footer>
+    <p>🥗 PantryChef | Cook Smart, Waste Less!</p>
+    <p>© 2026 PantryChef. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
